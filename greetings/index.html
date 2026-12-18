@@ -213,6 +213,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();draw();
  cv.toBlob(async b=>{
   const url=URL.createObjectURL(b);$('out').src=url;
   if(dl){try{await dl.save({filename:fname(),data:b});$('dmsg').textContent='Saved. You can also press and hold the card to save it again.'}catch(err){$('dmsg').textContent='On a phone, press and hold the card, then tap Save image. On a computer, right-click it and choose Save image.'}}
+  if(!dl){try{const a=document.createElement('a');a.href=url;a.download=fname();document.body.appendChild(a);a.click();a.remove();$('dmsg').textContent='Your card is downloading. If it does not appear, press and hold the card (phone) or right-click it (computer) to save it.'}catch(err){}}
   $('dlg').showModal();
  },'image/png');
 });
